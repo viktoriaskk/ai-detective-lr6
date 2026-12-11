@@ -13,7 +13,7 @@ from src.evaluation import summary, stability, compare_bc, first_results
 from src.experiment import run_one, records
 from src.padic import branches, code, distance
 from src.retrieval import retrieve
-from src.review import sign
+from src.review import approval, sign
 from src.schemas import parse_answer
 
 
@@ -124,7 +124,7 @@ def test_input_validation():
 
 
 def test_unreviewed_blocks_model(case, tmp_path):
-    with patch("src.llm.model_digest") as model, pytest.raises(ValueError, match="участника"):
+    with patch("src.llm.model_digest") as model, pytest.raises(ValueError, match="участниками"):
         run_one(case, "Q01", "base", "A", output=tmp_path, review_root=tmp_path)
     model.assert_not_called()
 
@@ -134,7 +134,7 @@ def test_log_resume_score(case, dummy, tmp_path):
     # Synthetic signatures are isolated in pytest's temporary directory.
     for n in range(3):
         sign(case, f"test-{n}", {q + "/base" for q in case.questions} | {"Q01/shuffle"}, reviews)
-    with pytest.raises(ValueError, match="участника"):
+    with pytest.raises(ValueError, match="участниками"):
         run_one(case, "Q01", "add", "B", output=output, review_root=reviews)
     malformed = {"done": True, "message": {"content": "not json"}}
     success = {"done": True, "prompt_eval_count": 123, "eval_count": 21, "message": {"content": json.dumps(dummy)}}
@@ -169,7 +169,7 @@ def test_metrics_polarity_and_abstention(dummy):
 def test_streamlit_without_model():
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20).run()
     assert not app.exception
-    assert app.button[0].disabled
+    assert not app.button[0].disabled
     app.sidebar.selectbox[0].select("Q03").run()
     app.sidebar.radio[0].set_value("C").run()
     app.sidebar.selectbox[1].select("remove").run()
@@ -179,3 +179,13 @@ def test_streamlit_without_model():
     app.sidebar.selectbox[2].select("C05").run()
     assert not app.exception and app.button[0].disabled
     assert any("Свободный просмотр" in item.value for item in app.info)
+
+
+def test_published_review_only_applies_to_its_dataset_and_plan(case, tmp_path):
+    record = json.loads((ROOT / "team/reviews/team-confirmation.json").read_text(encoding="utf-8"))
+    path = tmp_path / "team-confirmation.json"
+    path.write_text(json.dumps(record), encoding="utf-8")
+    assert approval(case, "Q03", "remove", tmp_path) == {"team_confirmation": record, "reviewers": []}
+    assert approval(case, "Q01", "remove", tmp_path) is None
+    path.write_text(json.dumps(record | {"dataset": "another-version"}), encoding="utf-8")
+    assert approval(case, "Q03", "remove", tmp_path) is None

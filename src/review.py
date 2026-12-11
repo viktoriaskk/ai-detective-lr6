@@ -1,10 +1,10 @@
-"""Личные отметки разметчиков. Просмотр материалов всегда доступен."""
+"""Командное подтверждение и индивидуальные отметки для версий досье."""
 import json
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from .case import ROOT, digest, schedule
+from .case import ROOT, schedule
 
 REVIEW = ROOT / "team" / "reviews"
 
@@ -39,6 +39,21 @@ def reviewers(case, qid, variant, root=REVIEW):
     by_name = {}
     for path in Path(root).glob("*.json"):
         entry = json.loads(path.read_text(encoding="utf-8"))
+        if entry.get("kind") == "team_confirmation":
+            continue
         if entry["dataset"] == case.signature:
             by_name.setdefault(entry["reviewer"].casefold(), set()).update(entry["approved"])
     return sorted(name for name, approved in by_name.items() if checklist <= approved)
+
+
+def approval(case, qid, variant, root=REVIEW):
+    if (qid, variant) not in schedule(case):
+        return None
+    record = Path(root) / "team-confirmation.json"
+    if record.is_file():
+        team = json.loads(record.read_text(encoding="utf-8"))
+        if (team.get("kind") == "team_confirmation" and team.get("dataset") == case.signature
+                and team.get("scope") == "all_scheduled_conditions"):
+            return {"team_confirmation": team, "reviewers": []}
+    individual = reviewers(case, qid, variant, root)
+    return {"reviewers": individual} if len(individual) >= 3 else None

@@ -11,7 +11,7 @@ from uuid import uuid4
 from . import llm
 from .case import ROOT, VARIANTS, digest, load_case, prepare, schedule, word_count
 from .context_builder import build
-from .review import REVIEW, atomic_json, key, reviewers, sign
+from .review import REVIEW, approval, atomic_json, key, sign
 from .schemas import parse_answer
 
 RESULTS = ROOT / "results"
@@ -47,9 +47,9 @@ def records(folder):
 
 
 def run_one(case, qid, variant, mode, *, output=RESULTS, review_root=REVIEW):
-    checked = reviewers(case, qid, variant, review_root)
-    if len(checked) < 3:
-        raise ValueError("Сначала все три участника проверяют базовые эталоны и выбранный вариант.")
+    review = approval(case, qid, variant, review_root)
+    if review is None:
+        raise ValueError("Для этого условия отсутствует подтверждение сверки всеми участниками.")
     q = case.questions[qid]
     state = prepare(case, qid, variant)
     ctx = build(mode, q.question, state)
@@ -63,7 +63,7 @@ def run_one(case, qid, variant, mode, *, output=RESULTS, review_root=REVIEW):
     request = llm.payload(cfg["system"], q, ctx)
     row = {
         "id": uuid4().hex, "at": datetime.now(timezone.utc).isoformat(), "slot": slot,
-        "reviewers": checked, "question": q.question, "change": state.change,
+        **review, "question": q.question, "change": state.change,
         "original": save_snapshot(folder, prepare(case, qid, "base")), "modified": save_snapshot(folder, state),
         "document_order": [d.document_id for d in state.docs], "context_ids": ctx.ids, "request": request,
         "expected": state.status, "gold_e": state.evidence, "gold_c": state.counter,
@@ -128,7 +128,7 @@ def main():
             parser.error("В плане нет такой пары вопроса и варианта")
         missing, failed = [], 0
         for qid, variant in todo:
-            if len(reviewers(case, qid, variant)) < 3:
+            if approval(case, qid, variant) is None:
                 missing.append(key(qid, variant))
                 continue
             for mode in ([args.mode] if args.mode else "ABC"):

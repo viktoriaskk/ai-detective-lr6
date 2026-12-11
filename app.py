@@ -8,7 +8,7 @@ from src.evaluation import tables
 from src.experiment import RESULTS, records, run_one
 from src.llm import MODEL, Unavailable
 from src.padic import branches, code
-from src.review import reviewers
+from src.review import approval
 
 st.set_page_config(page_title="Бумажный прилив · AI-детектив", layout="wide")
 st.title("Дело «Бумажный прилив»")
@@ -49,12 +49,14 @@ with analyze:
     st.subheader(q.question)
     st.caption({"A": "Все документы с размеченными цитатами", "B": "15 утверждений BM25 по релевантности",
                 "C": "Те же 15 утверждений по p-adic ветвям и времени"}[mode])
-    checked = reviewers(case, qid, variant)
+    review = approval(case, qid, variant)
     if manual:
         st.info("Свободный просмотр. Для этого удаления команда не задала эталон.")
-    elif len(checked) < 3:
-        st.info(f"Личных отметок о сверке: {len(checked)} из 3. Порядок сверки приведён в README.")
-    if st.button("Получить и сохранить ответ", disabled=manual or len(checked) < 3):
+    elif review is None:
+        st.info("У выбранной версии досье нет подтверждения сверки.")
+    else:
+        st.caption("Эталон подтверждён командой.")
+    if st.button("Получить и сохранить ответ", disabled=manual or review is None):
         try:
             with st.spinner(f"Ожидание {MODEL}"):
                 row, folder = run_one(case, qid, variant, mode)
@@ -85,9 +87,14 @@ with analyze:
     with st.expander("Контекст, который получит модель"):
         st.text(ctx.text)
     if not manual:
-        with st.expander("Черновой эталон для сверки командой"):
+        with st.expander("Эталон и основания"):
             st.write(s.status, " · за:", ", ".join(s.evidence) or "∅", " · против:", ", ".join(s.counter) or "∅")
-            st.write(stress.note if variant == "add" else "Удалена необходимая связка." if variant == "remove" else q.review_note)
+            if variant == "add":
+                st.write(stress.note)
+            elif variant == "remove":
+                st.write(f"Для вывода не хватает посылки {stress.remove_id}.")
+            else:
+                st.write(q.gold_answer or q.review_note)
 
 with dossier:
     doc = st.selectbox("Документ", s.docs, format_func=lambda d: f"{d.document_id} · {d.title}")
@@ -104,7 +111,7 @@ with compare:
     folders = sorted(p.parent for p in Path(RESULTS).glob("*/config.json") if
                      json.loads(p.read_text(encoding="utf-8"))["dataset"] == case.signature)
     if not folders:
-        st.info("Здесь появятся ответы и метрики после первого проверенного запуска.")
+        st.info("Здесь появятся ответы и метрики после первого запуска модели.")
     else:
         folder = st.selectbox("Серия эксперимента", folders, format_func=lambda p: p.name)
         rows = records(folder)
