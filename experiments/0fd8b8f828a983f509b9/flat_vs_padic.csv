@@ -1,0 +1,8 @@
+question_id,variant,expected,status_B,status_C,delta_accuracy,evidence_jaccard
+Q01,base,entailed,entailed,entailed,0,1.0
+Q01,shuffle,entailed,entailed,entailed,0,1.0
+Q04,base,entailed,entailed,entailed,0,0.5
+Q04,remove,insufficient,entailed,entailed,0,1.0
+Q04,shuffle,entailed,entailed,entailed,0,0.5
+Q05,base,entailed,entailed,entailed,0,1.0
+Q05,shuffle,entailed,entailed,entailed,0,1.0

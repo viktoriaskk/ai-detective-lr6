@@ -1,8 +1,8 @@
-from pathlib import Path
 import json
+import pandas as pd
 import streamlit as st
 
-from src.case import FILES, load_case, prepare, without_claim, word_count
+from src.case import FILES, ROOT, load_case, prepare, without_claim, word_count
 from src.context_builder import build
 from src.evaluation import tables
 from src.experiment import RESULTS, records, run_one
@@ -108,22 +108,31 @@ with dossier:
                 st.write(f"{c.claim_id} · {c.event_time or 'время не уточнено'} · {c.source} — {c.evidence}")
 
 with compare:
-    folders = sorted(p.parent for p in Path(RESULTS).glob("*/config.json") if
-                     json.loads(p.read_text(encoding="utf-8"))["dataset"] == case.signature)
+    published = ROOT / "experiments"
+    folders = [cfg.parent for root in (published, RESULTS) for cfg in sorted(root.glob("*/config.json"))
+               if json.loads(cfg.read_text(encoding="utf-8"))["dataset"] == case.signature]
     if not folders:
-        st.info("Здесь появятся ответы и метрики после первого запуска модели.")
+        st.info("У выбранной версии досье пока нет сохранённых результатов.")
     else:
-        folder = st.selectbox("Серия эксперимента", folders, format_func=lambda p: p.name)
-        rows = records(folder)
-        if rows:
-            data = tables(rows)
+        folder = st.selectbox("Серия эксперимента", folders, format_func=lambda p: (
+            f"{p.name} · опубликованная" if p.parent == published else f"{p.name} · локальная"))
+        if folder.parent == published:
+            data = {f.stem: pd.read_csv(f) for f in folder.glob("*.csv")}
+        else:
+            data = tables(records(folder))
+        if "answers" in data and not data["answers"].empty:
+            if (folder / "by-question.png").is_file():
+                st.image(str(folder / "by-question.png"), use_container_width=True)
             st.write("Ответы, основания и стоимость вызовов")
             st.dataframe(data["answers"], hide_index=True)
             st.write("Метрики по режимам и вариантам")
             st.dataframe(data["metrics"], hide_index=True)
             for name, label in (("stability", "Устойчивость"), ("flat_vs_padic", "Сравнение B и C по вопросам")):
-                if not data[name].empty:
+                if name in data and not data[name].empty:
                     st.write(label)
                     st.dataframe(data[name], hide_index=True)
+            if "status_only" in data:
+                with st.expander("Метка модели до проверки доказательств"):
+                    st.dataframe(data["status_only"], hide_index=True)
             st.download_button("Скачать таблицу ответов", data["answers"].to_csv(index=False).encode("utf-8-sig"),
                                "answers.csv", "text/csv")

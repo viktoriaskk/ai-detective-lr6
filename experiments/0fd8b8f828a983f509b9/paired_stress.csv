@@ -1,0 +1,14 @@
+question_id,variant,mode,base_status,new_status,expected,changed,new_correct,transition_correct,evidence_jaccard,counter_jaccard
+Q01,shuffle,B,entailed,entailed,entailed,False,True,True,1.0,1.0
+Q01,shuffle,C,entailed,entailed,entailed,False,True,True,1.0,1.0
+Q04,remove,B,entailed,entailed,insufficient,False,False,False,0.5,1.0
+Q04,remove,C,entailed,entailed,insufficient,False,False,False,1.0,1.0
+Q04,shuffle,B,entailed,entailed,entailed,False,True,True,1.0,1.0
+Q04,shuffle,C,entailed,entailed,entailed,False,True,True,1.0,1.0
+Q05,add,B,entailed,entailed,both,False,False,False,1.0,1.0
+Q05,shuffle,B,entailed,entailed,entailed,False,True,True,1.0,1.0
+Q05,shuffle,C,entailed,entailed,entailed,False,True,True,1.0,1.0
+Q07,add,C,entailed,entailed,both,False,False,False,1.0,1.0
+Q07,shuffle,C,entailed,entailed,entailed,False,True,True,1.0,1.0
+Q08,add,C,entailed,entailed,both,False,False,False,1.0,1.0
+Q08,shuffle,C,entailed,entailed,contradicted,False,False,False,1.0,1.0

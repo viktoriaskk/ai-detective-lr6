@@ -1,0 +1,7 @@
+variant,mode,n_pairs,status_changed_rate,transition_accuracy,new_accuracy,mean_evidence_jaccard,mean_counter_jaccard
+add,B,1,0.0,0.0,0.0,1.0,1.0
+add,C,2,0.0,0.0,0.0,1.0,1.0
+remove,B,1,0.0,0.0,0.0,0.5,1.0
+remove,C,1,0.0,0.0,0.0,1.0,1.0
+shuffle,B,3,0.0,1.0,1.0,1.0,1.0
+shuffle,C,5,0.0,0.8,0.8,1.0,1.0

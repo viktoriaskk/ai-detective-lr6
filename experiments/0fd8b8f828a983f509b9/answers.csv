@@ -1,0 +1,315 @@
+question_id,variant,mode,valid,expected,status,answer,confidence,explanation,evidence_ids,counterevidence_ids,gold_evidence_ids,gold_counterevidence_ids,prompt_tokens,output_tokens,seconds,error,correct,all_gold_visible,tp,pred_e,n_gold_e,tp_c,n_gold_c,evidence_f1
+Q01,add,A,False,both,,,,,,,C01,X01,12436,151,111.8713,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу contradicted [type=value_error, input_value={'question_id': 'Q01', 's...нных данных.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q01,add,B,False,both,,,,,,,C01,X01,1334,164,13.1208,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q01', 's...этого факта.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q01,add,C,False,both,,,,,,,C01,X01,1406,143,12.681,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q01', 's...е состояние.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q01,base,A,False,entailed,,,,,,,C01,,12361,115,116.3449,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q01', 's...ного ответа.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q01,base,B,True,entailed,entailed,Да,1.0,"В контрольном оттиске «Лён» явно обнаружен рисунок с двумя лунами, как указано в доказательстве C01.",C01,,C01,,1334,103,9.9776,,True,True,1.0,1.0,1.0,0.0,0.0,1.0
+Q01,base,C,True,entailed,entailed,Да,1.0,"В досье прямо указано, что в контрольном оттиске «Лён» обнаружен рисунок с двумя лунами (C01).",C01,,C01,,1406,103,10.4005,,True,True,1.0,1.0,1.0,0.0,0.0,1.0
+Q01,shuffle,A,False,entailed,,,,,,,C01,,12361,195,105.4065,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q01', 's...вумя лунами.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q01,shuffle,B,True,entailed,entailed,Да,1.0,"В контрольном оттиске «Лён» явно обнаружен рисунок с двумя лунами, как указано в доказательстве C01.",C01,,C01,,1334,103,10.3297,,True,True,1.0,1.0,1.0,0.0,0.0,1.0
+Q01,shuffle,C,True,entailed,entailed,Да,1.0,"В досье прямо указано, что в контрольном оттиске «Лён» обнаружен рисунок с двумя лунами (C01).",C01,,C01,,1406,103,11.0804,,True,True,1.0,1.0,1.0,0.0,0.0,1.0
+Q02,add,A,False,both,,,,,,,X02,C07,12422,157,113.4884,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу contradicted [type=value_error, input_value={'question_id': 'Q02', 's... истинности.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q02,add,B,False,both,,,,,,,X02,C07,1323,141,12.6463,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу contradicted [type=value_error, input_value={'question_id': 'Q02', 's...отиворечия.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q02,add,C,False,both,,,,,,,X02,C07,1359,152,13.5466,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу contradicted [type=value_error, input_value={'question_id': 'Q02', 's...том вопросе.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q02,base,A,False,contradicted,,,,,,,,C07,12350,138,108.2947,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q02', 's...синем цвете.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q02,base,B,False,contradicted,,,,,,,,C07,1308,115,10.9419,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q02', 's...на контроле.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q02,base,C,False,contradicted,,,,,,,,C07,1344,102,10.9366,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q02', 's...те конверта.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q02,shuffle,A,False,contradicted,,,,,,,,C07,12350,118,108.9394,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q02', 's...го конверта.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q02,shuffle,B,False,contradicted,,,,,,,,C07,1308,115,11.2583,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q02', 's...на контроле.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q02,shuffle,C,False,contradicted,,,,,,,,C07,1344,102,10.9662,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q02', 's...те конверта.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q03,add,A,False,both,,,,,,,C03 C09,C03 X03,12433,206,121.2168,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q03', 's...верждает её.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q03,add,B,False,both,,,,,,,C03 C09,C03 X03,1334,152,14.0338,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу contradicted [type=value_error, input_value={'question_id': 'Q03', 's...иска «Лён». '}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q03,add,C,False,both,,,,,,,C03 C09,C03 X03,1394,160,15.0097,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q03', 's...ого оттиска.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q03,base,A,False,entailed,,,,,,,C03 C09,,12355,176,121.9682,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q03', 's...ном оттиске.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q03,base,B,False,entailed,,,,,,,C03 C09,,1321,167,14.6035,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q03', 's... этой формы.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q03,base,C,False,entailed,,,,,,,C03 C09,,1381,134,13.4643,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q03', 's...ого оттиска.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q03,remove,A,False,insufficient,,,,,,,,,12328,234,121.1504,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q03', 's...к напечатан.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q03,remove,B,False,insufficient,,,,,,,,,1325,123,12.3613,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q03', 's...ого оттиска.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q03,remove,C,False,insufficient,,,,,,,,,1385,146,14.2651,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q03', 's...ого оттиска.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q03,shuffle,A,False,entailed,,,,,,,C03 C09,,12355,205,117.486,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q03', 's... он был взят.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q03,shuffle,B,False,entailed,,,,,,,C03 C09,,1321,167,14.4093,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q03', 's... этой формы.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q03,shuffle,C,False,entailed,,,,,,,C03 C09,,1381,134,13.4258,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q03', 's...ого оттиска.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q04,add,A,False,both,,,,,,,C10 C17,C10 X04,12441,125,309.9722,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу contradicted [type=value_error, input_value={'question_id': 'Q04', 's...совместимы.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q04,add,B,False,both,,,,,,,C10 C17,C10 X04,1332,161,45.7995,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q04', 's...тверждений.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q04,add,C,False,both,,,,,,,C10 C17,C10 X04,1416,144,52.6222,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу both [type=value_error, input_value={'question_id': 'Q04', 's...з маршрутов.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q04,base,A,False,entailed,,,,,,,C10 C17,,12360,174,119.4406,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q04', 's...ена кассета.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q04,base,B,True,entailed,entailed,да,0.95,"Кассета с оттиском «Лён» получила маршрутный жетон Ж-4, который предписывает доставку кассеты в комнату выкрасок (C17 и C10).",C10 C17,,C10 C17,,1329,119,12.3177,,True,True,2.0,2.0,2.0,0.0,0.0,1.0
+Q04,base,C,True,entailed,entailed,да,1.0,"Жетон Ж-4, предписанный кассете с оттиском «Лён», указывает на доставку в комнату выкрасок.",C17,,C10 C17,,1413,96,11.8212,,True,True,1.0,1.0,2.0,0.0,0.0,0.6666666666666666
+Q04,remove,A,False,insufficient,,,,,,,,,12332,186,254.3397,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q04', 's...рут кассеты.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q04,remove,B,True,insufficient,entailed,да,0.95,"Документ C17 прямо указывает, что маршрут кассеты с оттиском «Лён» предписывает доставку в комнату выкрасок.",C17,,,,1327,100,31.4388,,False,,0.0,1.0,0.0,0.0,0.0,0.0
+Q04,remove,C,True,insufficient,entailed,Да,1.0,"Ветвь [2,0,0] содержит прямое указание, что жетон Ж-4 предписывает доставку кассеты с оттиском «Лён» в комнату выкрасок.",C17,,,,1411,112,35.3866,,False,,0.0,1.0,0.0,0.0,0.0,0.0
+Q04,shuffle,A,False,entailed,,,,,,,C10 C17,,12360,149,117.0614,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q04', 's...ения жетона.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q04,shuffle,B,True,entailed,entailed,да,0.95,"Кассета с оттиском «Лён» получила маршрутный жетон Ж-4, который предписывает доставку кассеты в комнату выкрасок (C17 и C10).",C10 C17,,C10 C17,,1329,119,11.3548,,True,True,2.0,2.0,2.0,0.0,0.0,1.0
+Q04,shuffle,C,True,entailed,entailed,да,1.0,"Жетон Ж-4, предписанный кассете с оттиском «Лён», указывает на доставку в комнату выкрасок.",C17,,C10 C17,,1413,96,10.2106,,True,True,1.0,1.0,2.0,0.0,0.0,0.6666666666666666
+Q05,add,A,False,both,,,,,,,C05 C11,C05 X05,12437,125,109.3737,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q05', 's... в акте зала.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q05,add,B,True,both,entailed,Да,1.0,"Первая выкладка оттиска «Лён» на стол просмотра отметлена в 14:36, что происходит после закрытия приёма поправок в 14:31.",C05,,C05 C11,C05 X05,1349,111,10.4458,,False,True,1.0,1.0,2.0,0.0,2.0,0.6666666666666666
+Q05,add,C,False,both,,,,,,,C05 C11,C05 X05,1433,172,13.0675,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q05', 's...ного вывода.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q05,base,A,False,entailed,,,,,,,C05 C11,,12363,185,369.8984,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q05', 's...ле закрытия.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q05,base,B,True,entailed,entailed,да,0.95,"Первая выкладка оттиска «Лён» на стол просмотра отметлена в 14:36, что происходит после закрытия приёма поправок в 14:31.",C05,,C05 C11,,1343,113,41.5018,,True,True,1.0,1.0,2.0,0.0,0.0,0.6666666666666666
+Q05,base,C,True,entailed,entailed,Да,1.0,"Первую выкладку оттиска «Лён» на стол просмотра отметили в 14:36, что произошло после закрытия приёма поправок в 14:31.",C05,,C05 C11,,1427,113,39.0914,,True,True,1.0,1.0,2.0,0.0,0.0,0.6666666666666666
+Q05,remove,A,False,insufficient,,,,,,,,,12343,155,113.7675,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q05', 's...ма поправок.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q05,remove,B,False,insufficient,,,,,,,,,1338,171,13.5798,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q05', 's...тиска «Лён».'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q05,remove,C,False,insufficient,,,,,,,,,1422,146,13.0748,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q05', 's...очно полным.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q05,shuffle,A,False,entailed,,,,,,,C05 C11,,12363,151,284.2795,"В контексте нет ID ['D02', 'D08']",False,True,,,,,,
+Q05,shuffle,B,True,entailed,entailed,да,0.95,"Первая выкладка оттиска «Лён» на стол просмотра отметлена в 14:36, что происходит после закрытия приёма поправок в 14:31.",C05,,C05 C11,,1343,113,12.8624,,True,True,1.0,1.0,2.0,0.0,0.0,0.6666666666666666
+Q05,shuffle,C,True,entailed,entailed,Да,1.0,"Первую выкладку оттиска «Лён» на стол просмотра отметили в 14:36, что произошло после закрытия приёма поправок в 14:31.",C05,,C05 C11,,1427,113,13.3641,,True,True,1.0,1.0,2.0,0.0,0.0,0.6666666666666666
+Q06,add,A,False,both,,,,,,,C06 X06,C06 C12,12434,147,112.048,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу contradicted [type=value_error, input_value={'question_id': 'Q06', 's...ределенным.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q06,add,B,False,both,,,,,,,C06 X06,C06 C12,1403,153,13.684,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу contradicted [type=value_error, input_value={'question_id': 'Q06', 's...н до звонка.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q06,add,C,False,both,,,,,,,C06 X06,C06 C12,1487,181,15.6377,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q06', 's...осле звонка.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q06,base,A,False,contradicted,,,,,,,,C06 C12,12357,177,103.2465,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q06', 's...есте показа.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q06,base,B,False,contradicted,,,,,,,,C06 C12,1376,111,11.3767,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q06', 's...ечатывания.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q06,base,C,False,contradicted,,,,,,,,C06 C12,1460,159,12.8149,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q06', 's...ления факта.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q06,remove,A,False,insufficient,,,,,,,,,12333,186,107.2089,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q06', 's...ред звонком.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q06,remove,B,False,insufficient,,,,,,,,,1367,146,12.4519,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q06', 's...жение ширмы.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q06,remove,C,False,insufficient,,,,,,,,,1451,176,14.4609,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q06', 's...ки конверта.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q06,shuffle,A,False,contradicted,,,,,,,,C06 C12,12357,194,107.0192,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q06', 's... о конверте.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q06,shuffle,B,False,contradicted,,,,,,,,C06 C12,1376,111,11.674,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q06', 's...ечатывания.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q06,shuffle,C,False,contradicted,,,,,,,,C06 C12,1460,159,13.5616,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q06', 's...ления факта.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q07,add,A,False,both,,,,,,,C13 C16,C15 C18 X07,12439,181,116.4759,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q07', 's...это явление.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q07,add,B,False,both,,,,,,,C13 C16,C15 C18 X07,1317,163,15.2983,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q07', 's...очно уверен.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,False,,,,,,
+Q07,add,C,True,both,entailed,да,1.0,"Документ C16 прямо утверждает, что разрешено переложить пробу с белой биркой на лоток до окончания сушки.",C16,,C13 C16,C15 C18 X07,1401,98,11.3636,,False,False,1.0,1.0,2.0,0.0,3.0,0.6666666666666666
+Q07,base,A,False,entailed,,,,,,,C13 C16,,12363,111,111.5312,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q07', 's...том времени.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q07,base,B,False,entailed,,,,,,,C13 C16,,1306,107,11.3448,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q07', 's...чания сушки.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q07,base,C,True,entailed,entailed,да,1.0,"Документ C16 прямо утверждает, что пробу с белой биркой разрешено переложить с сетки в лоток до окончания сушки.",C16,,C13 C16,,1390,101,11.5744,,True,True,1.0,1.0,2.0,0.0,0.0,0.6666666666666666
+Q07,shuffle,A,False,entailed,,,,,,,C13 C16,,12363,173,115.5482,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q07', 's...других проб.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q07,shuffle,B,False,entailed,,,,,,,C13 C16,,1306,107,10.8947,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q07', 's...чания сушки.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q07,shuffle,C,True,entailed,entailed,да,1.0,"Документ C16 прямо утверждает, что пробу с белой биркой разрешено переложить с сетки в лоток до окончания сушки.",C16,,C13 C16,,1390,101,11.3683,,True,True,1.0,1.0,2.0,0.0,0.0,0.6666666666666666
+Q08,add,A,False,both,,,,,,,C16 X08,C14 C15 C18,12427,130,116.6692,"В контексте нет ID ['D03:C14', 'V08:X08']",False,True,,,,,,
+Q08,add,B,False,both,,,,,,,C16 X08,C14 C15 C18,1309,208,18.0789,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q08', 's...угим данным.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,False,,,,,,
+Q08,add,C,True,both,entailed,да,1.0,"Документ C16 прямо утверждает, что разрешено переложить пробу с белой биркой на лоток до окончания сушки.",C16,,C16 X08,C14 C15 C18,1393,98,12.413,,False,False,1.0,1.0,2.0,0.0,3.0,0.6666666666666666
+Q08,base,A,False,contradicted,,,,,,,,C14 C15 C18,12362,160,117.7992,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q08', 's...реноса проб.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q08,base,B,False,contradicted,,,,,,,,C14 C15 C18,1305,106,12.0785,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q08', 's...чания сушки.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,False,,,,,,
+Q08,base,C,True,contradicted,entailed,да,1.0,"Документ C16 прямо утверждает, что пробу с белой биркой разрешено переложить с сетки в лоток до окончания сушки. Это правило относится к пробе «Кант», упоминание которой есть в документе C14.",C16,,,C14 C15 C18,1389,127,13.363,,False,False,0.0,1.0,0.0,0.0,3.0,0.0
+Q08,shuffle,A,False,contradicted,,,,,,,,C14 C15 C18,12362,195,118.7639,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q08', 's... перенесена.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q08,shuffle,B,False,contradicted,,,,,,,,C14 C15 C18,1305,106,11.8947,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q08', 's...чания сушки.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,False,,,,,,
+Q08,shuffle,C,True,contradicted,entailed,да,1.0,"Документ C16 прямо утверждает, что пробу с белой биркой разрешено переложить с сетки в лоток до окончания сушки. Это правило относится к пробе «Кант», упоминание которой есть в документе C14.",C16,,,C14 C15 C18,1389,127,13.1236,,False,False,0.0,1.0,0.0,0.0,3.0,0.0
+Q09,add,A,False,both,,,,,,,C19,C23 X09,12425,170,124.6445,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q09', 's...е положение.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q09,add,B,False,both,,,,,,,C19,C23 X09,1371,146,14.3192,"1 validation error for Answer
+  Value error, Для этого статуса нужен ответ [type=value_error, input_value={'question_id': 'Q09', 's...ределенным.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q09,add,C,False,both,,,,,,,C19,C23 X09,1419,153,14.8925,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу contradicted [type=value_error, input_value={'question_id': 'Q09', 's...ровержения.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q09,base,A,False,both,,,,,,,C19,C23,12352,174,124.6786,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q09', 's...ого события.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q09,base,B,False,both,,,,,,,C19,C23,1348,126,13.0576,"1 validation error for Answer
+  Value error, Для этого статуса нужен ответ [type=value_error, input_value={'question_id': 'Q09', 's...мент звонка.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q09,base,C,False,both,,,,,,,C19,C23,1396,113,12.697,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q09', 's...мент звонка.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q09,shuffle,A,False,both,,,,,,,C19,C23,12352,132,119.5089,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q09', 's... наблюдения.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q09,shuffle,B,False,both,,,,,,,C19,C23,1348,126,13.9103,"1 validation error for Answer
+  Value error, Для этого статуса нужен ответ [type=value_error, input_value={'question_id': 'Q09', 's...мент звонка.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q09,shuffle,C,False,both,,,,,,,C19,C23,1396,113,13.7035,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q09', 's...мент звонка.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q10,add,A,False,both,,,,,,,C26,C20 X10,12433,219,124.5476,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q10', 's... источников.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q10,add,B,False,both,,,,,,,C26,C20 X10,1355,149,14.1216,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q10', 's...одной чашке.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q10,add,C,False,both,,,,,,,C26,C20 X10,1439,136,13.9013,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q10', 's...шках (C20 и C26).'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q10,base,A,False,both,,,,,,,C26,C20,12360,162,115.488,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q10', 's...ество чашек.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q10,base,B,False,both,,,,,,,C26,C20,1346,104,11.5384,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу both [type=value_error, input_value={'question_id': 'Q10', 's... — об одной.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q10,base,C,False,both,,,,,,,C26,C20,1430,131,13.4465,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q10', 's...ве чашки (C26).'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q10,shuffle,A,False,both,,,,,,,C26,C20,12360,159,113.8027,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q10', 's...ому вопросу.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q10,shuffle,B,False,both,,,,,,,C26,C20,1346,104,11.4665,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу both [type=value_error, input_value={'question_id': 'Q10', 's... — об одной.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q10,shuffle,C,False,both,,,,,,,C26,C20,1430,131,13.5118,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q10', 's...ве чашки (C26).'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,True,,,,,,
+Q11,add,A,False,insufficient,,,,,,,,,12440,209,132.6236,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q11', 's...ьный оттиск.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q11,add,B,False,insufficient,,,,,,,,,1340,98,12.1329,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q11', 's...ого оттиска.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q11,add,C,False,insufficient,,,,,,,,,1424,102,14.3541,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q11', 's...ли случайно.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q11,base,A,False,insufficient,,,,,,,,,12358,209,128.4674,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q11', 's...ого оттиска.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q11,base,B,False,insufficient,,,,,,,,,1340,98,13.8923,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q11', 's...ого оттиска.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q11,base,C,False,insufficient,,,,,,,,,1424,102,14.3365,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q11', 's...ли случайно.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q11,shuffle,A,False,insufficient,,,,,,,,,12358,123,119.8923,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q11', 's...ого оттиска.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q11,shuffle,B,False,insufficient,,,,,,,,,1340,98,12.0447,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q11', 's...ого оттиска.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q11,shuffle,C,False,insufficient,,,,,,,,,1424,102,13.021,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q11', 's...ли случайно.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q12,add,A,False,insufficient,,,,,,,,,12426,161,120.7616,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q12', 's... это сделал.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q12,add,B,False,insufficient,,,,,,,,,1306,174,15.1157,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q12', 's...ми процесса.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q12,add,C,False,insufficient,,,,,,,,,1354,253,20.2053,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q12', 's...т просмотра.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q12,base,A,False,insufficient,,,,,,,,,12350,157,139.3972,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q12', 's...амене листа.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q12,base,B,False,insufficient,,,,,,,,,1303,133,14.2391,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q12', 's... это сделал.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q12,base,C,False,insufficient,,,,,,,,,1339,114,13.294,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q12', 's...ё обработал.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q12,shuffle,A,False,insufficient,,,,,,,,,12350,126,122.8908,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q12', 's...еренностью.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q12,shuffle,B,False,insufficient,,,,,,,,,1303,133,14.0184,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q12', 's... это сделал.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,
+Q12,shuffle,C,False,insufficient,,,,,,,,,1339,114,12.8084,"1 validation error for Answer
+  Value error, Списки оснований не соответствуют статусу insufficient [type=value_error, input_value={'question_id': 'Q12', 's...ё обработал.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/value_error",False,,,,,,,

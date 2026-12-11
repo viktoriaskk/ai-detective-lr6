@@ -1,0 +1,40 @@
+{
+  "started_at_utc": "2026-12-11T12:36:02.933062+00:00",
+  "ollama": "0.11.10",
+  "model": {
+    "name": "qwen2.5:7b",
+    "model": "qwen2.5:7b",
+    "modified_at": "2026-12-11T15:36:01.808671967+03:00",
+    "size": 4683087332,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M"
+    }
+  },
+  "chip": "Apple M5",
+  "ram_bytes": 17179869184,
+  "os": "macOS 26.6",
+  "flash_attention": true,
+  "parallel_requests": 1,
+  "runner_warmup": false,
+  "ended_at_utc": "2026-12-11T14:58:22.125586+00:00",
+  "runner_exit": 2,
+  "timing_note": {
+    "slot": [
+      "Q05",
+      "base",
+      "A"
+    ],
+    "note": "Во время запроса компьютер находился в режиме сна. Интервал считается по системным отметкам переходов; оценки времени выполнения следует интерпретировать с учётом этого перерыва.",
+    "sleep_at": "2026-12-11T16:19:06+03:00",
+    "wake_at": "2026-12-11T16:50:05+03:00"
+  },
+  "source_commit": "a5dfe21622630b205921aaafcbb326379e215dac"
+}

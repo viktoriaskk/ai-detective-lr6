@@ -1,5 +1,6 @@
 """Одна строка на вопрос, вариант и режим. Несостоявшийся запрос не становится ответом."""
 import argparse
+import json
 from pathlib import Path
 import pandas as pd
 
@@ -112,7 +113,48 @@ def compare_bc(rows):
     return pd.DataFrame(pairs)
 
 
+def status_only_tables(rows):
+    """Отдельная оценка метки, в том числе у ответов с ошибкой в ссылках."""
+    items = []
+    statuses = {"entailed", "contradicted", "both", "insufficient"}
+    for (qid, variant, mode), r in sorted(first_results(rows).items()):
+        response = r.get("raw_response") or {}
+        content = (response.get("message") or {}).get("content", "")
+        try:
+            obj = json.loads(content)
+        except (ValueError, TypeError):
+            obj = None
+        status = None
+        confidence = None
+        if isinstance(obj, dict) and obj.get("question_id") == qid:
+            value = obj.get("status")
+            if isinstance(value, str) and value in statuses:
+                status = value
+                value = obj.get("confidence")
+                if type(value) in (float, int) and 0 <= value <= 1:
+                    confidence = value
+        items.append(dict(question_id=qid, variant=variant, mode=mode, expected=r["expected"],
+                          raw_status=status, raw_confidence=confidence,
+                          schema_valid=r["valid"], status_correct=status == r["expected"]))
+    frame = pd.DataFrame(items)
+    pairs = []
+    if not frame.empty:
+        indexed = frame.set_index(["question_id", "variant", "mode"])
+        for row in frame.itertuples():
+            key = row.question_id, "base", row.mode
+            if row.variant == "base" or key not in indexed.index or pd.isna(row.raw_status):
+                continue
+            base = indexed.loc[key]
+            if pd.notna(base.raw_status):
+                pairs.append(dict(question_id=row.question_id, mode=row.mode, variant=row.variant,
+                                  base_status=base.raw_status, status=row.raw_status, expected=row.expected,
+                                  changed=row.raw_status != base.raw_status, new_correct=row.status_correct,
+                                  transition_correct=bool(row.status_correct and base.status_correct)))
+    return frame, pd.DataFrame(pairs)
+
+
 def tables(rows):
+    raw, raw_pairs = status_only_tables(rows)
     pairs = stability(rows)
     aggregate = (pairs.groupby(["variant", "mode"], as_index=False).agg(
         n_pairs=("changed", "size"), status_changed_rate=("changed", "mean"),
@@ -120,7 +162,8 @@ def tables(rows):
         mean_evidence_jaccard=("evidence_jaccard", "mean"), mean_counter_jaccard=("counter_jaccard", "mean"))
         if not pairs.empty else pd.DataFrame())
     return {"answers": detail(rows), "metrics": summary(rows), "paired_stress": pairs,
-            "stability": aggregate, "flat_vs_padic": compare_bc(rows)}
+            "stability": aggregate, "flat_vs_padic": compare_bc(rows),
+            "status_only": raw, "status_transitions": raw_pairs}
 
 
 if __name__ == "__main__":
