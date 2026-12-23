@@ -9,7 +9,7 @@ from pandas.testing import assert_frame_equal
 from streamlit.testing.v1 import AppTest
 
 from src.case import ROOT, load_case, schedule
-from src.evaluation import tables
+from src.evaluation import raw_calibration, tables
 
 
 def test_published_results_match_raw_answers():
@@ -70,3 +70,27 @@ def test_status_only_requires_recognizable_answer_to_same_question():
                     json.dumps(output | {"status": "unknown"})):
         row = evaluate(content)
         assert not row.status_correct and pd.isna(row.raw_status)
+
+
+def test_calibration_keeps_recognizable_labels_with_rejected_evidence():
+    rows = pd.DataFrame([
+        ("base", "B", "Q01", "entailed", 1.0, True, True),
+        ("base", "B", "Q02", "insufficient", 0.8, False, False),
+        ("base", "B", "Q03", "both", None, False, False),
+    ], columns=["variant", "mode", "question_id", "raw_status", "raw_confidence",
+                "schema_valid", "status_correct"])
+    result = raw_calibration(rows).iloc[0]
+    assert result.n == 2 and result.mean_confidence == 0.9
+    assert result.status_accuracy == 0.5 and round(result.brier, 6) == 0.32
+
+
+def test_streamlit_flags_only_missing_additions():
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20).run()
+    app.sidebar.selectbox[0].select("Q11")
+    app.sidebar.selectbox[1].select("add")
+    for mode in ("A", "B", "C"):
+        app.sidebar.radio[0].set_value(mode).run()
+        assert not app.exception
+        assert any("X11" in w.value for w in app.warning) == (mode in ("B", "C"))
+    app.sidebar.selectbox[0].select("Q12").run()
+    assert not app.exception and not app.warning

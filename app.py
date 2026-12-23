@@ -49,6 +49,9 @@ with analyze:
     st.subheader(q.question)
     st.caption({"A": "Все документы с размеченными цитатами", "B": "15 утверждений BM25 по релевантности",
                 "C": "Те же 15 утверждений по p-adic ветвям и времени"}[mode])
+    if variant == "add" and s.change not in ctx.ids:
+        st.warning(f"Запись {s.change} добавлена в досье, но не вошла в первые 15 результатов BM25. "
+                   "По этому ответу нельзя судить о реакции модели на новую запись.")
     review = approval(case, qid, variant)
     if manual:
         st.info("Свободный просмотр. Для этого удаления команда не задала эталон.")
@@ -134,5 +137,15 @@ with compare:
             if "status_only" in data:
                 with st.expander("Метка модели до проверки доказательств"):
                     st.dataframe(data["status_only"], hide_index=True)
+            if "raw_calibration" in data and not data["raw_calibration"].empty:
+                with st.expander("Уверенность и точность до проверки доказательств"):
+                    st.caption("Учитываются все ответы с распознанной меткой и уверенностью. "
+                               "Вариант base соответствует таблице 3 отчёта.")
+                    st.dataframe(data["raw_calibration"], hide_index=True)
+            if "added_context" in data and not data["added_context"].empty:
+                with st.expander("Попало ли добавленное утверждение в запрос"):
+                    st.caption("added_visible показывает, видела ли модель новую запись. "
+                               "same_request_as_base отмечает полное совпадение запросов.")
+                    st.dataframe(data["added_context"], hide_index=True)
             st.download_button("Скачать таблицу ответов", data["answers"].to_csv(index=False).encode("utf-8-sig"),
                                "answers.csv", "text/csv")

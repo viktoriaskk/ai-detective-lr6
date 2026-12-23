@@ -153,6 +153,34 @@ def status_only_tables(rows):
     return frame, pd.DataFrame(pairs)
 
 
+def raw_calibration(raw):
+    """Compare confidence and accuracy on the same labels, before evidence validation."""
+    if raw.empty:
+        return pd.DataFrame()
+    scored = raw.dropna(subset=["raw_status", "raw_confidence"]).copy()
+    scored["squared_error"] = (scored.raw_confidence - scored.status_correct.astype(float)) ** 2
+    return scored.groupby(["variant", "mode"], as_index=False).agg(
+        n=("question_id", "size"), mean_confidence=("raw_confidence", "mean"),
+        status_accuracy=("status_correct", "mean"), brier=("squared_error", "mean"))
+
+
+def added_context(rows):
+    """A claim added to the dossier may not reach the model after retrieval."""
+    selected = first_results(rows)
+    items = []
+    for (qid, variant, mode), row in sorted(selected.items()):
+        if variant != "add":
+            continue
+        base = selected.get((qid, "base", mode))
+        visible = set(row["context_ids"])
+        missing = (set(row["gold_e"]) | set(row["gold_c"])) - visible
+        items.append(dict(question_id=qid, mode=mode, added_id=row["change"],
+                          added_visible=row["change"] in visible,
+                          same_request_as_base=(row["request"] == base["request"] if base else None),
+                          missing_gold_ids=" ".join(sorted(missing))))
+    return pd.DataFrame(items)
+
+
 def tables(rows):
     raw, raw_pairs = status_only_tables(rows)
     pairs = stability(rows)
@@ -163,7 +191,8 @@ def tables(rows):
         if not pairs.empty else pd.DataFrame())
     return {"answers": detail(rows), "metrics": summary(rows), "paired_stress": pairs,
             "stability": aggregate, "flat_vs_padic": compare_bc(rows),
-            "status_only": raw, "status_transitions": raw_pairs}
+            "status_only": raw, "status_transitions": raw_pairs,
+            "raw_calibration": raw_calibration(raw), "added_context": added_context(rows)}
 
 
 if __name__ == "__main__":
